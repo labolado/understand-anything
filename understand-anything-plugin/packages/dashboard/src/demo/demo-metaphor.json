@@ -1,0 +1,7 @@
+{
+  "entities": [
+    { "id": "a", "val": 3, "label": "苹果 ×3", "color": "#e17055" },
+    { "id": "b", "val": 5, "label": "苹果 ×5", "color": "#00b894" }
+  ],
+  "mergeRule": "add"
+}

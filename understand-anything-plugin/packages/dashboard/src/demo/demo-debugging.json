@@ -1,0 +1,105 @@
+{
+  "timeline": [
+    {
+      "label": "初始数组：[5, 3, 8, 1, 9, 2]",
+      "state": { "step": 0 },
+      "renderNodes": [
+        { "id": "bg", "type": "rect", "props": { "x": 0, "y": 0, "width": 700, "height": 380, "fill": "#0a0a1a" }, "bindings": {} },
+        { "id": "title", "type": "text", "props": { "x": 350, "y": 36, "fill": "rgba(255,255,255,0.7)", "fontSize": 14, "textAnchor": "middle", "text": "冒泡排序 — 第 0 轮" }, "bindings": {} },
+        { "id": "b0", "type": "rect", "props": { "x": 50,  "y": 120, "width": 60, "height": 160, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b1", "type": "rect", "props": { "x": 140, "y": 180, "width": 60, "height": 100, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b2", "type": "rect", "props": { "x": 230, "y": 90,  "width": 60, "height": 190, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b3", "type": "rect", "props": { "x": 320, "y": 240, "width": 60, "height": 40,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b4", "type": "rect", "props": { "x": 410, "y": 70,  "width": 60, "height": 210, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b5", "type": "rect", "props": { "x": 500, "y": 220, "width": 60, "height": 60,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "l0", "type": "text", "props": { "x": 80,  "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "5" }, "bindings": {} },
+        { "id": "l1", "type": "text", "props": { "x": 170, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "3" }, "bindings": {} },
+        { "id": "l2", "type": "text", "props": { "x": 260, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "8" }, "bindings": {} },
+        { "id": "l3", "type": "text", "props": { "x": 350, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "1" }, "bindings": {} },
+        { "id": "l4", "type": "text", "props": { "x": 440, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "9" }, "bindings": {} },
+        { "id": "l5", "type": "text", "props": { "x": 530, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "2" }, "bindings": {} }
+      ]
+    },
+    {
+      "label": "第 1 轮：比较 5 和 3 → 交换",
+      "state": { "step": 1 },
+      "renderNodes": [
+        { "id": "bg", "type": "rect", "props": { "x": 0, "y": 0, "width": 700, "height": 380, "fill": "#0a0a1a" }, "bindings": {} },
+        { "id": "title", "type": "text", "props": { "x": 350, "y": 36, "fill": "rgba(255,255,255,0.7)", "fontSize": 14, "textAnchor": "middle", "text": "第 1 轮：5 > 3，交换 ✓" }, "bindings": {} },
+        { "id": "b0", "type": "rect", "props": { "x": 50,  "y": 180, "width": 60, "height": 100, "fill": "#00b894", "rx": 6 }, "bindings": {} },
+        { "id": "b1", "type": "rect", "props": { "x": 140, "y": 120, "width": 60, "height": 160, "fill": "#00b894", "rx": 6 }, "bindings": {} },
+        { "id": "b2", "type": "rect", "props": { "x": 230, "y": 90,  "width": 60, "height": 190, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b3", "type": "rect", "props": { "x": 320, "y": 240, "width": 60, "height": 40,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b4", "type": "rect", "props": { "x": 410, "y": 70,  "width": 60, "height": 210, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b5", "type": "rect", "props": { "x": 500, "y": 220, "width": 60, "height": 60,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "l0", "type": "text", "props": { "x": 80,  "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "3" }, "bindings": {} },
+        { "id": "l1", "type": "text", "props": { "x": 170, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "5" }, "bindings": {} },
+        { "id": "l2", "type": "text", "props": { "x": 260, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "8" }, "bindings": {} },
+        { "id": "l3", "type": "text", "props": { "x": 350, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "1" }, "bindings": {} },
+        { "id": "l4", "type": "text", "props": { "x": 440, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "9" }, "bindings": {} },
+        { "id": "l5", "type": "text", "props": { "x": 530, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "2" }, "bindings": {} }
+      ]
+    },
+    {
+      "label": "ERROR：8 和 1 比较，但未交换！(BUG)",
+      "state": { "step": 2 },
+      "renderNodes": [
+        { "id": "bg", "type": "rect", "props": { "x": 0, "y": 0, "width": 700, "height": 380, "fill": "#1a0a0a" }, "bindings": {} },
+        { "id": "title", "type": "text", "props": { "x": 350, "y": 36, "fill": "#ff6b6b", "fontSize": 14, "textAnchor": "middle", "text": "⚠ 错误：8 > 1，应该交换但没有！" }, "bindings": {} },
+        { "id": "b0", "type": "rect", "props": { "x": 50,  "y": 180, "width": 60, "height": 100, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b1", "type": "rect", "props": { "x": 140, "y": 120, "width": 60, "height": 160, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b2", "type": "rect", "props": { "x": 230, "y": 90,  "width": 60, "height": 190, "fill": "#ff6b6b", "rx": 6, "stroke": "#ff0000", "strokeWidth": 3 }, "bindings": {} },
+        { "id": "b3", "type": "rect", "props": { "x": 320, "y": 240, "width": 60, "height": 40,  "fill": "#ff6b6b", "rx": 6, "stroke": "#ff0000", "strokeWidth": 3 }, "bindings": {} },
+        { "id": "b4", "type": "rect", "props": { "x": 410, "y": 70,  "width": 60, "height": 210, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b5", "type": "rect", "props": { "x": 500, "y": 220, "width": 60, "height": 60,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "l0", "type": "text", "props": { "x": 80,  "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "3" }, "bindings": {} },
+        { "id": "l1", "type": "text", "props": { "x": 170, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "5" }, "bindings": {} },
+        { "id": "l2", "type": "text", "props": { "x": 260, "y": 300, "fill": "#ff6b6b", "fontSize": 18, "textAnchor": "middle", "text": "8" }, "bindings": {} },
+        { "id": "l3", "type": "text", "props": { "x": 350, "y": 300, "fill": "#ff6b6b", "fontSize": 18, "textAnchor": "middle", "text": "1" }, "bindings": {} },
+        { "id": "l4", "type": "text", "props": { "x": 440, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "9" }, "bindings": {} },
+        { "id": "l5", "type": "text", "props": { "x": 530, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "2" }, "bindings": {} }
+      ]
+    },
+    {
+      "label": "继续：9 和 2 比较 → 交换",
+      "state": { "step": 3 },
+      "renderNodes": [
+        { "id": "bg", "type": "rect", "props": { "x": 0, "y": 0, "width": 700, "height": 380, "fill": "#0a0a1a" }, "bindings": {} },
+        { "id": "title", "type": "text", "props": { "x": 350, "y": 36, "fill": "rgba(255,255,255,0.7)", "fontSize": 14, "textAnchor": "middle", "text": "第 3 轮：9 > 2，交换 ✓（但 8,1 仍未修正）" }, "bindings": {} },
+        { "id": "b0", "type": "rect", "props": { "x": 50,  "y": 180, "width": 60, "height": 100, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b1", "type": "rect", "props": { "x": 140, "y": 120, "width": 60, "height": 160, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b2", "type": "rect", "props": { "x": 230, "y": 90,  "width": 60, "height": 190, "fill": "#fab1a0", "rx": 6 }, "bindings": {} },
+        { "id": "b3", "type": "rect", "props": { "x": 320, "y": 240, "width": 60, "height": 40,  "fill": "#fab1a0", "rx": 6 }, "bindings": {} },
+        { "id": "b4", "type": "rect", "props": { "x": 410, "y": 220, "width": 60, "height": 60,  "fill": "#00b894", "rx": 6 }, "bindings": {} },
+        { "id": "b5", "type": "rect", "props": { "x": 500, "y": 70,  "width": 60, "height": 210, "fill": "#00b894", "rx": 6 }, "bindings": {} },
+        { "id": "l0", "type": "text", "props": { "x": 80,  "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "3" }, "bindings": {} },
+        { "id": "l1", "type": "text", "props": { "x": 170, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "5" }, "bindings": {} },
+        { "id": "l2", "type": "text", "props": { "x": 260, "y": 300, "fill": "#fab1a0", "fontSize": 18, "textAnchor": "middle", "text": "8" }, "bindings": {} },
+        { "id": "l3", "type": "text", "props": { "x": 350, "y": 300, "fill": "#fab1a0", "fontSize": 18, "textAnchor": "middle", "text": "1" }, "bindings": {} },
+        { "id": "l4", "type": "text", "props": { "x": 440, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "2" }, "bindings": {} },
+        { "id": "l5", "type": "text", "props": { "x": 530, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "9" }, "bindings": {} }
+      ]
+    },
+    {
+      "label": "最终结果（错误）：[3, 5, 8, 1, 2, 9] — 排序失败",
+      "state": { "step": 4 },
+      "renderNodes": [
+        { "id": "bg", "type": "rect", "props": { "x": 0, "y": 0, "width": 700, "height": 380, "fill": "#0a0a1a" }, "bindings": {} },
+        { "id": "title", "type": "text", "props": { "x": 350, "y": 36, "fill": "#ff6b6b", "fontSize": 14, "textAnchor": "middle", "text": "结果错误：8 应该排在 1 前面被修正" }, "bindings": {} },
+        { "id": "b0", "type": "rect", "props": { "x": 50,  "y": 180, "width": 60, "height": 100, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b1", "type": "rect", "props": { "x": 140, "y": 120, "width": 60, "height": 160, "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b2", "type": "rect", "props": { "x": 230, "y": 90,  "width": 60, "height": 190, "fill": "#d63031", "rx": 6 }, "bindings": {} },
+        { "id": "b3", "type": "rect", "props": { "x": 320, "y": 240, "width": 60, "height": 40,  "fill": "#d63031", "rx": 6 }, "bindings": {} },
+        { "id": "b4", "type": "rect", "props": { "x": 410, "y": 220, "width": 60, "height": 60,  "fill": "#6c5ce7", "rx": 6 }, "bindings": {} },
+        { "id": "b5", "type": "rect", "props": { "x": 500, "y": 70,  "width": 60, "height": 210, "fill": "#00b894", "rx": 6 }, "bindings": {} },
+        { "id": "l0", "type": "text", "props": { "x": 80,  "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "3" }, "bindings": {} },
+        { "id": "l1", "type": "text", "props": { "x": 170, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "5" }, "bindings": {} },
+        { "id": "l2", "type": "text", "props": { "x": 260, "y": 300, "fill": "#ff7675", "fontSize": 18, "textAnchor": "middle", "text": "8" }, "bindings": {} },
+        { "id": "l3", "type": "text", "props": { "x": 350, "y": 300, "fill": "#ff7675", "fontSize": 18, "textAnchor": "middle", "text": "1" }, "bindings": {} },
+        { "id": "l4", "type": "text", "props": { "x": 440, "y": 300, "fill": "white", "fontSize": 18, "textAnchor": "middle", "text": "2" }, "bindings": {} },
+        { "id": "l5", "type": "text", "props": { "x": 530, "y": 300, "fill": "#00b894", "fontSize": 18, "textAnchor": "middle", "text": "9" }, "bindings": {} }
+      ]
+    }
+  ],
+  "errorInjectionIndex": 2
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "why-sky-blue",
+    "title": "为什么天是蓝的？",
+    "emoji": "🌤️",
+    "description": "探索光与大气的奇妙故事",
+    "theme": "physics",
+    "file": "why-sky-blue.json"
+  },
+  {
+    "id": "how-computer-works",
+    "title": "电脑是怎么工作的？",
+    "emoji": "💻",
+    "description": "揭开计算机的神秘面纱",
+    "theme": "general",
+    "file": "how-computer-works.json"
+  },
+  {
+    "id": "human-body",
+    "title": "人体是怎么运转的？",
+    "emoji": "🫀",
+    "description": "探索你身体里的奇妙世界",
+    "theme": "biology",
+    "file": "human-body.json"
+  }
+]

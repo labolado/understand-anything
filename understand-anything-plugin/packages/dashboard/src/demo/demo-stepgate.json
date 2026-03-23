@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "id": "step1",
+      "title": "理解题目",
+      "unlockCondition": "true",
+      "content": [
+        {
+          "id": "txt-problem",
+          "type": "text",
+          "props": { "x": 40, "y": 80, "fill": "rgba(255,255,255,0.9)", "fontSize": 18, "text": "题目：求 y = 2x + 3 在 x=5 时的值" },
+          "bindings": {},
+          "interactions": []
+        },
+        {
+          "id": "txt-hint",
+          "type": "text",
+          "props": { "x": 40, "y": 130, "fill": "rgba(162,155,254,0.7)", "fontSize": 14, "text": "把 x 的值代入公式..." },
+          "bindings": {},
+          "interactions": []
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "title": "代入计算",
+      "unlockCondition": "$state.step >= 2",
+      "content": [
+        {
+          "id": "txt-sub",
+          "type": "text",
+          "props": { "x": 40, "y": 80, "fill": "rgba(255,255,255,0.9)", "fontSize": 18, "text": "代入 x = 5：" },
+          "bindings": {},
+          "interactions": []
+        },
+        {
+          "id": "txt-calc",
+          "type": "text",
+          "props": { "x": 40, "y": 130, "fill": "#00b894", "fontSize": 22, "text": "y = 2 × 5 + 3 = 10 + 3" },
+          "bindings": {},
+          "interactions": []
+        }
+      ]
+    },
+    {
+      "id": "step3",
+      "title": "得出结论",
+      "unlockCondition": "$state.step >= 3",
+      "content": [
+        {
+          "id": "txt-result",
+          "type": "text",
+          "props": { "x": 40, "y": 80, "fill": "rgba(255,255,255,0.9)", "fontSize": 18, "text": "最终答案：" },
+          "bindings": {},
+          "interactions": []
+        },
+        {
+          "id": "txt-answer",
+          "type": "text",
+          "props": { "x": 40, "y": 140, "fill": "#fdcb6e", "fontSize": 36, "text": "y = 13" },
+          "bindings": {},
+          "interactions": []
+        },
+        {
+          "id": "rect-highlight",
+          "type": "rect",
+          "props": { "x": 30, "y": 110, "width": 160, "height": 60, "fill": "rgba(253,203,110,0.08)", "stroke": "rgba(253,203,110,0.4)", "strokeWidth": 1.5, "rx": 10 },
+          "bindings": {},
+          "interactions": []
+        }
+      ]
+    }
+  ],
+  "initialState": { "step": 1 }
+}

@@ -1,0 +1,160 @@
+{
+  "left": {
+    "version": "4.0",
+    "meta": { "topic": "低温 (20°C)", "cognitiveLevel": "Concrete" },
+    "state": { "temp": 20, "particle_x": 200, "particle_y": 200, "speed": 1.2 },
+    "render_nodes": [
+      {
+        "id": "bg",
+        "type": "rect",
+        "props": { "x": 0, "y": 0, "width": 800, "height": 500, "fill": "#0a0a2a" },
+        "bindings": {}
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "props": { "x": 400, "y": 40, "fill": "#a29bfe", "fontSize": 18, "textAnchor": "middle", "text": "低温：粒子运动缓慢" },
+        "bindings": {}
+      },
+      {
+        "id": "temp_label",
+        "type": "text",
+        "props": { "x": 400, "y": 440, "fill": "#74b9ff", "fontSize": 14, "textAnchor": "middle" },
+        "bindings": { "text": "'温度：' + $state.temp + '°C'" }
+      },
+      {
+        "id": "particle1",
+        "type": "circle",
+        "props": { "r": 20, "fill": "#74b9ff", "stroke": "#a29bfe", "strokeWidth": 2 },
+        "bindings": { "cx": "$state.particle_x", "cy": "$state.particle_y" },
+        "interactions": ["draggable"]
+      },
+      {
+        "id": "particle2",
+        "type": "circle",
+        "props": { "cx": 350, "cy": 280, "r": 16, "fill": "#0984e3", "opacity": 0.7 },
+        "bindings": {}
+      },
+      {
+        "id": "particle3",
+        "type": "circle",
+        "props": { "cx": 480, "cy": 160, "r": 14, "fill": "#6c5ce7", "opacity": 0.6 },
+        "bindings": {}
+      },
+      {
+        "id": "speed_bar_bg",
+        "type": "rect",
+        "props": { "x": 150, "y": 380, "width": 500, "height": 12, "fill": "rgba(255,255,255,0.08)", "rx": 6 },
+        "bindings": {}
+      },
+      {
+        "id": "speed_bar",
+        "type": "rect",
+        "props": { "x": 150, "y": 380, "height": 12, "fill": "#74b9ff", "rx": 6 },
+        "bindings": { "width": "$state.speed * 100" }
+      },
+      {
+        "id": "speed_label",
+        "type": "text",
+        "props": { "x": 150, "y": 372, "fill": "rgba(255,255,255,0.5)", "fontSize": 11 },
+        "bindings": { "text": "'平均速度: ' + $state.speed + ' m/s'" }
+      }
+    ],
+    "transitions": [
+      {
+        "event": "onDrag",
+        "targetNode": "particle1",
+        "mutations": [
+          { "key": "particle_x", "update": "$state.particle_x = $event.x" },
+          { "key": "particle_y", "update": "$state.particle_y = $event.y" }
+        ]
+      }
+    ],
+    "constraints": [
+      { "condition": "$state.particle_x < 20", "action": "rebound" },
+      { "condition": "$state.particle_x > 780", "action": "rebound" }
+    ]
+  },
+  "right": {
+    "version": "4.0",
+    "meta": { "topic": "高温 (100°C)", "cognitiveLevel": "Concrete" },
+    "state": { "temp": 100, "particle_x": 200, "particle_y": 200, "speed": 6.0 },
+    "render_nodes": [
+      {
+        "id": "bg",
+        "type": "rect",
+        "props": { "x": 0, "y": 0, "width": 800, "height": 500, "fill": "#2a0a0a" },
+        "bindings": {}
+      },
+      {
+        "id": "title",
+        "type": "text",
+        "props": { "x": 400, "y": 40, "fill": "#fd79a8", "fontSize": 18, "textAnchor": "middle", "text": "高温：粒子运动剧烈" },
+        "bindings": {}
+      },
+      {
+        "id": "temp_label",
+        "type": "text",
+        "props": { "x": 400, "y": 440, "fill": "#e17055", "fontSize": 14, "textAnchor": "middle" },
+        "bindings": { "text": "'温度：' + $state.temp + '°C'" }
+      },
+      {
+        "id": "particle1",
+        "type": "circle",
+        "props": { "r": 22, "fill": "#e17055", "stroke": "#fd79a8", "strokeWidth": 2 },
+        "bindings": { "cx": "$state.particle_x", "cy": "$state.particle_y" },
+        "interactions": ["draggable"]
+      },
+      {
+        "id": "particle2",
+        "type": "circle",
+        "props": { "cx": 600, "cy": 120, "r": 18, "fill": "#d63031", "opacity": 0.9 },
+        "bindings": {}
+      },
+      {
+        "id": "particle3",
+        "type": "circle",
+        "props": { "cx": 280, "cy": 350, "r": 16, "fill": "#e84393", "opacity": 0.85 },
+        "bindings": {}
+      },
+      {
+        "id": "particle4",
+        "type": "circle",
+        "props": { "cx": 550, "cy": 320, "r": 14, "fill": "#ff7675", "opacity": 0.75 },
+        "bindings": {}
+      },
+      {
+        "id": "speed_bar_bg",
+        "type": "rect",
+        "props": { "x": 150, "y": 380, "width": 500, "height": 12, "fill": "rgba(255,255,255,0.08)", "rx": 6 },
+        "bindings": {}
+      },
+      {
+        "id": "speed_bar",
+        "type": "rect",
+        "props": { "x": 150, "y": 380, "height": 12, "fill": "#e17055", "rx": 6 },
+        "bindings": { "width": "$state.speed * 83" }
+      },
+      {
+        "id": "speed_label",
+        "type": "text",
+        "props": { "x": 150, "y": 372, "fill": "rgba(255,255,255,0.5)", "fontSize": 11 },
+        "bindings": { "text": "'平均速度: ' + $state.speed + ' m/s'" }
+      }
+    ],
+    "transitions": [
+      {
+        "event": "onDrag",
+        "targetNode": "particle1",
+        "mutations": [
+          { "key": "particle_x", "update": "$state.particle_x = $event.x" },
+          { "key": "particle_y", "update": "$state.particle_y = $event.y" }
+        ]
+      }
+    ],
+    "constraints": [
+      { "condition": "$state.particle_x < 20", "action": "rebound" },
+      { "condition": "$state.particle_x > 780", "action": "rebound" }
+    ]
+  }
+}

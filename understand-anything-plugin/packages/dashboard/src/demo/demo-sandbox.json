@@ -1,0 +1,108 @@
+{
+  "version": "4.0",
+  "meta": {
+    "topic": "重力与弹性场景",
+    "cognitiveLevel": "Concrete"
+  },
+  "state": {
+    "ball_x": 400,
+    "ball_y": 100,
+    "ball_vy": 0,
+    "gravity": 2.5,
+    "elasticity": 0.75,
+    "floor_y": 420
+  },
+  "render_nodes": [
+    {
+      "id": "floor",
+      "type": "rect",
+      "props": {
+        "width": 800,
+        "height": 12,
+        "fill": "#4a90e2",
+        "stroke": "#6cb8ff",
+        "strokeWidth": 1,
+        "rx": 4,
+        "opacity": 0.6
+      },
+      "bindings": {
+        "x": "0",
+        "y": "$state.floor_y"
+      },
+      "interactions": []
+    },
+    {
+      "id": "ball",
+      "type": "circle",
+      "props": {
+        "r": 24,
+        "fill": "#e17055",
+        "stroke": "#fab1a0",
+        "strokeWidth": 2,
+        "opacity": 0.9
+      },
+      "bindings": {
+        "cx": "$state.ball_x",
+        "cy": "$state.ball_y"
+      },
+      "interactions": ["draggable"]
+    },
+    {
+      "id": "label_gravity",
+      "type": "text",
+      "props": {
+        "fill": "rgba(255,255,255,0.5)",
+        "fontSize": 13,
+        "textAnchor": "start",
+        "fontFamily": "system-ui",
+        "text": "重力场景 · 拖动小球"
+      },
+      "bindings": {
+        "x": "20",
+        "y": "30"
+      },
+      "interactions": []
+    }
+  ],
+  "transitions": [
+    {
+      "event": "onDrag",
+      "targetNode": "ball",
+      "mutations": [
+        { "key": "ball_x", "update": "$state.ball_x = $state.ball_x + $event.dx" },
+        { "key": "ball_y", "update": "$state.ball_y = $state.ball_y + $event.dy" },
+        { "key": "ball_vy", "update": "$state.ball_vy = 0" }
+      ]
+    },
+    {
+      "event": "onTimer",
+      "targetNode": "ball",
+      "mutations": [
+        { "key": "ball_vy", "update": "$state.ball_vy = $state.ball_vy + $state.gravity" },
+        { "key": "ball_y", "update": "$state.ball_y = $state.ball_y + $state.ball_vy" }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "condition": "$state.ball_y > $state.floor_y - 24",
+      "action": "rebound",
+      "telemetry_tag": "floor_hit"
+    },
+    {
+      "condition": "$state.ball_y < 24",
+      "action": "rebound",
+      "telemetry_tag": "ceiling_hit"
+    },
+    {
+      "condition": "$state.ball_x < 24",
+      "action": "rebound",
+      "telemetry_tag": "wall_left"
+    },
+    {
+      "condition": "$state.ball_x > 776",
+      "action": "rebound",
+      "telemetry_tag": "wall_right"
+    }
+  ]
+}

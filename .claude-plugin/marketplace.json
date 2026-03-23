@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "understand-anything",
+  "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
+  "owner": {
+    "name": "Lum1104"
+  },
+  "plugins": [
+    {
+      "name": "understand-anything",
+      "description": "Multi-agent codebase analysis with interactive dashboard, guided tours, and skill commands",
+      "version": "1.1.0",
+      "source": "./understand-anything-plugin"
+    }
+  ]
+}

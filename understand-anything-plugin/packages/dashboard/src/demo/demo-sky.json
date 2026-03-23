@@ -1,0 +1,142 @@
+{
+  "version": "4.0",
+  "meta": {
+    "topic": "天空为什么是蓝色的",
+    "cognitiveLevel": "Pictorial"
+  },
+  "state": {
+    "prism_x": 400,
+    "prism_y": 250,
+    "sun_x": 100,
+    "sun_y": 150,
+    "show_rainbow": false,
+    "drag_count": 0
+  },
+  "render_nodes": [
+    {
+      "id": "sky_bg",
+      "type": "rect",
+      "props": {
+        "x": 0,
+        "y": 0,
+        "width": 800,
+        "height": 500,
+        "fill": "#1a3a6e",
+        "rx": 0
+      },
+      "bindings": {}
+    },
+    {
+      "id": "sun",
+      "type": "circle",
+      "props": {
+        "r": 40,
+        "fill": "#FFD700",
+        "stroke": "#FFA500",
+        "strokeWidth": 3
+      },
+      "bindings": {
+        "cx": "$state.sun_x",
+        "cy": "$state.sun_y"
+      },
+      "interactions": ["clickable"]
+    },
+    {
+      "id": "light_ray",
+      "type": "rect",
+      "props": {
+        "width": 220,
+        "height": 6,
+        "fill": "rgba(255,255,200,0.7)",
+        "rx": 3
+      },
+      "bindings": {
+        "x": "$state.sun_x + 40",
+        "y": "$state.sun_y - 3"
+      }
+    },
+    {
+      "id": "prism",
+      "type": "rect",
+      "props": {
+        "width": 50,
+        "height": 80,
+        "fill": "rgba(150,220,255,0.5)",
+        "stroke": "#88CCFF",
+        "strokeWidth": 2,
+        "rx": 4
+      },
+      "bindings": {
+        "x": "$state.prism_x",
+        "y": "$state.prism_y"
+      },
+      "interactions": ["draggable"]
+    },
+    {
+      "id": "label_prism",
+      "type": "text",
+      "props": {
+        "fill": "rgba(200,240,255,0.9)",
+        "fontSize": 14,
+        "textAnchor": "middle",
+        "fontFamily": "Noto Sans SC, system-ui, sans-serif",
+        "text": "三棱镜（拖我！）"
+      },
+      "bindings": {
+        "x": "$state.prism_x + 25",
+        "y": "$state.prism_y + 100"
+      }
+    },
+    {
+      "id": "label_sun",
+      "type": "text",
+      "props": {
+        "fill": "#FFD700",
+        "fontSize": 14,
+        "textAnchor": "middle",
+        "fontFamily": "Noto Sans SC, system-ui, sans-serif",
+        "text": "太阳"
+      },
+      "bindings": {
+        "x": "$state.sun_x",
+        "y": "$state.sun_y + 60"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "event": "onDrag",
+      "targetNode": "prism",
+      "mutations": [
+        { "key": "prism_x", "update": "$state.prism_x = $state.prism_x + $event.dx" },
+        { "key": "prism_y", "update": "$state.prism_y = $state.prism_y + $event.dy" },
+        { "key": "drag_count", "update": "$state.drag_count = $state.drag_count + 1" }
+      ]
+    },
+    {
+      "event": "onClick",
+      "targetNode": "sun",
+      "mutations": [
+        { "key": "show_rainbow", "update": "$state.show_rainbow = true" }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "condition": "$state.prism_x < 50",
+      "action": "rebound"
+    },
+    {
+      "condition": "$state.prism_x > 740",
+      "action": "rebound"
+    },
+    {
+      "condition": "$state.prism_y < 20",
+      "action": "rebound"
+    },
+    {
+      "condition": "$state.prism_y > 410",
+      "action": "rebound"
+    }
+  ]
+}

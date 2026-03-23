@@ -1,0 +1,1715 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "understand-anything",
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [
+      "React",
+      "Vite",
+      "Vitest",
+      "Zustand",
+      "TailwindCSS"
+    ],
+    "description": "A Claude Code plugin combining LLM intelligence and static analysis to produce interactive knowledge graph dashboards for understanding codebases.",
+    "analyzedAt": "2026-03-21T08:01:31.632149Z",
+    "gitCommitHash": "9866fccae98f66db9a80e0a28cc0b64d06c68d80"
+  },
+  "nodes": [
+    {
+      "id": "file:packages/core/src/__tests__/embedding-search.test.ts",
+      "type": "file",
+      "name": "embedding-search.test.ts",
+      "filePath": "packages/core/src/__tests__/embedding-search.test.ts",
+      "summary": "Vitest tests for the SemanticSearchEngine class and cosineSimilarity function, covering similarity computation, result ranking, filtering by type/threshold, and embedding management.",
+      "tags": [
+        "test",
+        "embedding",
+        "search",
+        "semantic",
+        "vitest"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows how cosine similarity behaves with unit vectors",
+        "Demonstrates all search options: limit, threshold, types"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/language-lesson.test.ts",
+      "type": "file",
+      "name": "language-lesson.test.ts",
+      "filePath": "packages/core/src/__tests__/language-lesson.test.ts",
+      "summary": "Vitest tests for language lesson prompt building, LLM response parsing, and heuristic language concept detection from node metadata.",
+      "tags": [
+        "test",
+        "language-lesson",
+        "llm",
+        "prompt",
+        "vitest"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Tests JSON extraction from both raw and markdown-fenced LLM responses",
+        "Shows how concept detection works from tags and summaries"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/layer-detector.test.ts",
+      "type": "file",
+      "name": "layer-detector.test.ts",
+      "filePath": "packages/core/src/__tests__/layer-detector.test.ts",
+      "summary": "Vitest tests for heuristic and LLM-based layer detection, including path-pattern matching, prompt building, response parsing, and the applyLLMLayers function.",
+      "tags": [
+        "test",
+        "layer",
+        "architecture",
+        "heuristic",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Tests four distinct exported functions",
+        "Verifies only file-type nodes are assigned to layers"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/plugin-discovery.test.ts",
+      "type": "file",
+      "name": "plugin-discovery.test.ts",
+      "filePath": "packages/core/src/__tests__/plugin-discovery.test.ts",
+      "summary": "Vitest tests for parsePluginConfig covering valid JSON, invalid JSON fallback, missing fields filtering, and default config values.",
+      "tags": [
+        "test",
+        "plugin",
+        "discovery",
+        "config",
+        "vitest"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows defensive parsing with graceful fallback to DEFAULT_PLUGIN_CONFIG"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/plugin-registry.test.ts",
+      "type": "file",
+      "name": "plugin-registry.test.ts",
+      "filePath": "packages/core/src/__tests__/plugin-registry.test.ts",
+      "summary": "Vitest tests for PluginRegistry covering registration, language/file-extension lookup, priority ordering, unregistration, and delegated file analysis.",
+      "tags": [
+        "test",
+        "plugin",
+        "registry",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Demonstrates last-registration-wins priority for the same language",
+        "Shows extension-to-language mapping for common languages"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/schema.test.ts",
+      "type": "file",
+      "name": "schema.test.ts",
+      "filePath": "packages/core/src/__tests__/schema.test.ts",
+      "summary": "Vitest tests for the validateGraph function, asserting it accepts valid KnowledgeGraph structures and rejects graphs with missing fields, invalid node/edge types, and out-of-range weights.",
+      "tags": [
+        "test",
+        "schema",
+        "validation",
+        "knowledge-graph",
+        "vitest"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Good entry point for understanding the KnowledgeGraph schema constraints"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/search.test.ts",
+      "type": "file",
+      "name": "search.test.ts",
+      "filePath": "packages/core/src/__tests__/search.test.ts",
+      "summary": "Vitest tests for the SearchEngine class covering exact/fuzzy name matching, summary/tag search, score ranking, node-type filtering, limit option, and live index updates.",
+      "tags": [
+        "test",
+        "search",
+        "fuzzy",
+        "ranking",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows name matches rank higher than summary matches",
+        "Tests updateNodes for dynamic re-indexing"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/staleness.test.ts",
+      "type": "file",
+      "name": "staleness.test.ts",
+      "filePath": "packages/core/src/__tests__/staleness.test.ts",
+      "summary": "Vitest tests for graph staleness detection and incremental merging, using a mocked child_process.execFileSync to simulate git diff output.",
+      "tags": [
+        "test",
+        "staleness",
+        "git",
+        "incremental",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "Demonstrates vi.mock for child_process isolation",
+        "Tests edge removal for changed files including dangling edges"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/__tests__/tour-generator.test.ts",
+      "type": "file",
+      "name": "tour-generator.test.ts",
+      "filePath": "packages/core/src/__tests__/tour-generator.test.ts",
+      "summary": "Vitest tests for guided tour generation, covering LLM prompt building, response parsing, heuristic topological ordering, layer grouping, and concept node handling.",
+      "tags": [
+        "test",
+        "tour",
+        "topology",
+        "heuristic",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "Tests topological ordering (Kahn's algorithm) indirectly via tour step order",
+        "Verifies layer-grouped steps vs batched steps when no layers exist"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/graph-builder.test.ts",
+      "type": "file",
+      "name": "graph-builder.test.ts",
+      "filePath": "packages/core/src/analyzer/graph-builder.test.ts",
+      "summary": "Vitest tests for GraphBuilder covering file node creation, function/class node extraction from structural analysis, contains/import/call edge creation, and language detection.",
+      "tags": [
+        "test",
+        "graph-builder",
+        "nodes",
+        "edges",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows the node ID naming conventions: file:, func:, class:",
+        "Good reference for understanding the addFileWithAnalysis API"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/graph-builder.ts",
+      "type": "file",
+      "name": "graph-builder.ts",
+      "filePath": "packages/core/src/analyzer/graph-builder.ts",
+      "summary": "GraphBuilder class that constructs a KnowledgeGraph incrementally by adding files, functions, classes, and edges, with automatic language detection from file extensions.",
+      "tags": [
+        "graph",
+        "builder",
+        "nodes",
+        "edges",
+        "language-detection"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "The EXTENSION_LANGUAGE map covers 25+ languages",
+        "addFileWithAnalysis creates file + function + class nodes with contains edges in one call"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/language-lesson.ts",
+      "type": "file",
+      "name": "language-lesson.ts",
+      "filePath": "packages/core/src/analyzer/language-lesson.ts",
+      "summary": "Provides heuristic language concept detection and LLM prompt/response utilities for generating per-node language-specific lessons about patterns and idioms.",
+      "tags": [
+        "language-lesson",
+        "llm",
+        "prompt",
+        "concept-detection",
+        "education"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "CONCEPT_PATTERNS maps 12 concepts to keyword arrays for heuristic detection",
+        "buildLanguageLessonPrompt uses detected concepts to focus the LLM"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/layer-detector.ts",
+      "type": "file",
+      "name": "layer-detector.ts",
+      "filePath": "packages/core/src/analyzer/layer-detector.ts",
+      "summary": "Provides heuristic and LLM-assisted architectural layer detection: detectLayers uses directory path patterns, while applyLLMLayers applies LLM-returned file patterns to assign nodes.",
+      "tags": [
+        "layer",
+        "architecture",
+        "heuristic",
+        "llm",
+        "directory-patterns"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "LAYER_PATTERNS defines 8 architectural layers with directory keyword matching",
+        "applyLLMLayers falls back to an 'Other' layer for unmatched nodes"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/llm-analyzer.test.ts",
+      "type": "file",
+      "name": "llm-analyzer.test.ts",
+      "filePath": "packages/core/src/analyzer/llm-analyzer.test.ts",
+      "summary": "Vitest tests for LLM prompt builders and response parsers covering file analysis and project summary, including markdown-fenced JSON extraction and graceful handling of missing fields.",
+      "tags": [
+        "test",
+        "llm",
+        "prompt",
+        "parser",
+        "vitest"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Tests complexity defaulting to 'moderate' for unknown/missing values",
+        "Covers both raw JSON and markdown-fenced JSON extraction"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/llm-analyzer.ts",
+      "type": "file",
+      "name": "llm-analyzer.ts",
+      "filePath": "packages/core/src/analyzer/llm-analyzer.ts",
+      "summary": "Defines LLM prompt generators and response parsers for single-file analysis and project-level summaries, with robust JSON extraction handling markdown code fences.",
+      "tags": [
+        "llm",
+        "prompt",
+        "parser",
+        "file-analysis",
+        "project-summary"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "extractJson handles both ```json fenced blocks and raw JSON objects",
+        "Complexity is normalized to simple/moderate/complex with 'moderate' as default"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/analyzer/tour-generator.ts",
+      "type": "file",
+      "name": "tour-generator.ts",
+      "filePath": "packages/core/src/analyzer/tour-generator.ts",
+      "summary": "Builds guided codebase tour steps via LLM prompts or a heuristic Kahn's-algorithm topological sort, grouping nodes by architectural layer and handling concept nodes separately.",
+      "tags": [
+        "tour",
+        "topology",
+        "heuristic",
+        "llm",
+        "kahn-algorithm"
+      ],
+      "complexity": "complex",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "generateHeuristicTour uses Kahn's topological sort to order code nodes",
+        "Concept nodes are always placed in a final 'Key Concepts' step"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/embedding-search.ts",
+      "type": "file",
+      "name": "embedding-search.ts",
+      "filePath": "packages/core/src/embedding-search.ts",
+      "summary": "Implements cosine similarity computation and a SemanticSearchEngine that searches graph nodes by vector embedding proximity with support for type filtering, thresholds, and limits.",
+      "tags": [
+        "embedding",
+        "semantic-search",
+        "cosine-similarity",
+        "vector",
+        "search"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "cosineSimilarity returns 0 for zero-magnitude vectors to avoid division by zero",
+        "score stored as 1-similarity so lower score = more similar (sort ascending)"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "packages/core/src/index.ts",
+      "summary": "Public barrel export for the @understand-anything/core package, re-exporting types, persistence, schema, plugins, graph builder, LLM analyzers, search engines, staleness utilities, layer detection, tour generation, and language lessons.",
+      "tags": [
+        "barrel",
+        "exports",
+        "public-api",
+        "core"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "Start here to discover all public APIs of the core package",
+        "Groups exports by subsystem: analyzer, plugins, search, staleness, tour"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/persistence/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "packages/core/src/persistence/index.ts",
+      "summary": "Provides read/write functions for persisting the KnowledgeGraph and AnalysisMeta to disk under the `.understand-anything/` directory, with optional Zod schema validation on load.",
+      "tags": [
+        "persistence",
+        "filesystem",
+        "io",
+        "graph",
+        "meta"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Notice how loadGraph validates the JSON by default using validateGraph \u2014 schema validation at the boundary",
+        "ensureDir lazily creates the output directory, a common Node.js pattern"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/persistence/persistence.test.ts",
+      "type": "file",
+      "name": "persistence.test.ts",
+      "filePath": "packages/core/src/persistence/persistence.test.ts",
+      "summary": "Vitest integration tests for saveGraph/loadGraph and saveMeta/loadMeta, using real temp directories to verify round-trip serialisation and null returns when files are absent.",
+      "tags": [
+        "test",
+        "persistence",
+        "vitest",
+        "filesystem"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Uses mkdtempSync + afterEach cleanup \u2014 the canonical pattern for isolated filesystem tests",
+        "Round-trip equality (save then load) is the core correctness invariant being tested"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/plugins/discovery.ts",
+      "type": "file",
+      "name": "discovery.ts",
+      "filePath": "packages/core/src/plugins/discovery.ts",
+      "summary": "Defines PluginEntry/PluginConfig types and the DEFAULT_PLUGIN_CONFIG, plus parse/serialize helpers for reading plugin configuration from JSON strings with graceful fallback.",
+      "tags": [
+        "plugins",
+        "config",
+        "discovery",
+        "parsing"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Defensive parsing: invalid or empty JSON falls back to the default config rather than throwing",
+        "The filter+map pipeline validates and normalises raw JSON entries into typed PluginEntry objects"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/plugins/registry.ts",
+      "type": "file",
+      "name": "registry.ts",
+      "filePath": "packages/core/src/plugins/registry.ts",
+      "summary": "Implements PluginRegistry, a class that maps file extensions to AnalyzerPlugin instances and exposes unified analyzeFile/resolveImports entry points.",
+      "tags": [
+        "plugins",
+        "registry",
+        "extensibility",
+        "language-detection"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Extension-to-language mapping decouples file-type detection from plugin logic",
+        "unregister rebuilds the language map from scratch to keep it consistent \u2014 a safe but O(n) approach"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/plugins/tree-sitter-plugin.test.ts",
+      "type": "file",
+      "name": "tree-sitter-plugin.test.ts",
+      "filePath": "packages/core/src/plugins/tree-sitter-plugin.test.ts",
+      "summary": "Comprehensive Vitest test suite for TreeSitterPlugin covering function extraction, arrow functions, class parsing, import/export detection, call graph extraction, and plugin metadata, using real TypeScript and JavaScript code snippets.",
+      "tags": [
+        "test",
+        "tree-sitter",
+        "ast",
+        "typescript",
+        "javascript"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "beforeAll initialises the WASM parser once for the whole suite \u2014 important because WASM loading is expensive",
+        "Covering JS and TS separately ensures the extension-to-grammar routing is tested"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/plugins/tree-sitter-plugin.ts",
+      "type": "file",
+      "name": "tree-sitter-plugin.ts",
+      "filePath": "packages/core/src/plugins/tree-sitter-plugin.ts",
+      "summary": "Implements TreeSitterPlugin, an AnalyzerPlugin that uses web-tree-sitter WASM grammars to extract functions, classes, imports, exports, and call graphs from TypeScript and JavaScript source files.",
+      "tags": [
+        "tree-sitter",
+        "ast",
+        "static-analysis",
+        "typescript",
+        "javascript",
+        "wasm"
+      ],
+      "complexity": "complex",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "init() is async (WASM loading) but subsequent analyzeFile calls are synchronous \u2014 a common lazy-init pattern",
+        "The recursive traverse helper and the functionStack in extractCallGraph demonstrate tree-walking and scope-tracking techniques",
+        "Parser and tree objects must be manually deleted to free WASM memory \u2014 important resource management detail"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/schema.ts",
+      "type": "file",
+      "name": "schema.ts",
+      "filePath": "packages/core/src/schema.ts",
+      "summary": "Defines Zod schemas for all KnowledgeGraph structures (nodes, edges, layers, tour steps, project meta) and exports a validateGraph function that returns a typed ValidationResult.",
+      "tags": [
+        "schema",
+        "validation",
+        "zod",
+        "types"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Zod enums for EdgeType enforce the 18 allowed relationship categories at runtime",
+        "validateGraph returns a discriminated result object rather than throwing, enabling callers to handle errors gracefully"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/search.ts",
+      "type": "file",
+      "name": "search.ts",
+      "filePath": "packages/core/src/search.ts",
+      "summary": "Implements SearchEngine using Fuse.js fuzzy search over graph nodes, with weighted fields (name, tags, summary, languageNotes), optional type filtering, and extended OR query support for multi-token queries.",
+      "tags": [
+        "search",
+        "fuzzy",
+        "fuse.js",
+        "graph",
+        "query"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Multi-token queries are converted to Fuse.js extended OR syntax (token1 | token2) for forgiving matching",
+        "Field weights (name 0.4, tags 0.3, summary 0.2) encode domain knowledge about which fields matter most for discovery"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/staleness.ts",
+      "type": "file",
+      "name": "staleness.ts",
+      "filePath": "packages/core/src/staleness.ts",
+      "summary": "Provides git-based staleness detection (getChangedFiles, isStale) and a mergeGraphUpdate function that surgically removes stale nodes/edges and merges new analysis results into an existing KnowledgeGraph.",
+      "tags": [
+        "staleness",
+        "git",
+        "incremental",
+        "merge",
+        "graph"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "mergeGraphUpdate uses a Set of removed node IDs to efficiently filter both nodes and edges in a single pass",
+        "Falling back to an empty array on git errors makes the staleness check safe in non-git environments"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/types.test.ts",
+      "type": "file",
+      "name": "types.test.ts",
+      "filePath": "packages/core/src/types.test.ts",
+      "summary": "Vitest type-level tests that assert KnowledgeGraph, GraphNode, and GraphEdge objects can be constructed with valid shapes and that optional fields behave as expected.",
+      "tags": [
+        "test",
+        "types",
+        "vitest",
+        "graph"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "These tests serve as executable documentation for the data model \u2014 reading them gives a quick overview of all fields",
+        "Testing weight bounds (0 and 1) ensures the type constraints are understood by developers"
+      ]
+    },
+    {
+      "id": "file:packages/core/src/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "packages/core/src/types.ts",
+      "summary": "Central TypeScript type definitions for the entire knowledge graph system: EdgeType (18 variants), CognitiveLevel (Bloom's taxonomy), GraphNode, GraphEdge, Layer, TourStep, ProjectMeta, KnowledgeGraph, AnalysisMeta, and plugin interfaces.",
+      "tags": [
+        "types",
+        "graph",
+        "core",
+        "plugin",
+        "bloom-taxonomy"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "CognitiveLevel maps directly to Bloom's taxonomy levels, encoding pedagogical intent in the type system",
+        "AnalyzerPlugin defines the contract that tree-sitter and future language plugins must satisfy \u2014 key extension point"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "packages/dashboard/src/App.tsx",
+      "summary": "Root React component that fetches and validates the knowledge graph JSON on mount, conditionally loads diff overlay data, orchestrates the main layout (header, search, graph, sidebar, code viewer overlay), and selects which sidebar panel to show based on persona and tour state.",
+      "tags": [
+        "react",
+        "dashboard",
+        "layout",
+        "graph-loading",
+        "persona"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Two useEffect hooks handle independent data sources (graph + diff overlay) \u2014 each fails gracefully without blocking the other",
+        "The sidebarContent ternary captures the persona/tour/selection priority logic in one readable expression"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/CodeViewer.tsx",
+      "type": "file",
+      "name": "CodeViewer.tsx",
+      "filePath": "packages/dashboard/src/components/CodeViewer.tsx",
+      "summary": "Dashboard panel that displays a styled summary overlay for the currently selected graph node, showing node type badge, name, file path, line range, summary text, language notes callout, and tags \u2014 without embedding actual source code.",
+      "tags": [
+        "react",
+        "dashboard",
+        "code-viewer",
+        "node-info",
+        "ui"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "The component intentionally shows metadata rather than raw code, keeping the dashboard lightweight",
+        "Inline CSS variables (--color-node-file) bridge the Tailwind design system with dynamic node-type theming"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/CustomNode.tsx",
+      "type": "file",
+      "name": "CustomNode.tsx",
+      "filePath": "packages/dashboard/src/components/CustomNode.tsx",
+      "summary": "React Flow custom node component that renders a styled card with a type-coloured left bar, complexity badge, node name, and summary, and applies visual states for selection, search highlighting, tour highlighting, and diff overlay (changed/affected/faded).",
+      "tags": [
+        "react",
+        "react-flow",
+        "node",
+        "ui",
+        "diff",
+        "search"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "The layered extraClass string builds up CSS classes for each visual state \u2014 a simple composable approach",
+        "Score-based ring intensity (ring-gold-bright vs ring-gold vs ring-gold-dim) gives visual feedback proportional to search relevance"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/DiffToggle.tsx",
+      "type": "file",
+      "name": "DiffToggle.tsx",
+      "filePath": "packages/dashboard/src/components/DiffToggle.tsx",
+      "summary": "Header control that toggles the diff overlay mode on/off, displaying changed and affected node counts with colour-coded indicators when diff mode is active.",
+      "tags": [
+        "react",
+        "dashboard",
+        "diff",
+        "ui",
+        "toggle"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "The button is disabled when no diff data is loaded (hasDiff = false), preventing meaningless state changes",
+        "changedNodeIds.size drives both the disabled state and the displayed count, a single source of truth"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/GraphView.tsx",
+      "type": "file",
+      "name": "GraphView.tsx",
+      "filePath": "packages/dashboard/src/components/GraphView.tsx",
+      "summary": "Primary React Flow graph rendering component that converts KnowledgeGraph data into flow nodes and edges, applies Dagre layout, groups nodes into layer containers when enabled, and handles node selection and pane-click deselection.",
+      "tags": [
+        "react",
+        "react-flow",
+        "graph",
+        "layout",
+        "dagre",
+        "layers",
+        "diff"
+      ],
+      "complexity": "complex",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "The large useMemo computes the full flow graph transformation \u2014 filtering by persona, applying diff styling, running Dagre layout, and wrapping into layer group nodes",
+        "Group nodes must be placed before their children in the nodes array for React Flow parent-child extent to work correctly"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/LayerLegend.tsx",
+      "type": "file",
+      "name": "LayerLegend.tsx",
+      "filePath": "packages/dashboard/src/components/LayerLegend.tsx",
+      "summary": "Header component that toggles graph layer grouping visibility and renders a colour-coded legend for each layer, with modular colour palette utilities (getLayerColor, getLayerBorderColor) cycling through 8 predefined colours.",
+      "tags": [
+        "react",
+        "dashboard",
+        "layers",
+        "legend",
+        "ui"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "Colour arrays use modulo indexing (index % length) to cycle gracefully beyond 8 layers",
+        "Exporting LAYER_BORDER_COLORS allows GraphView to share the same palette for group node borders"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/LearnPanel.tsx",
+      "type": "file",
+      "name": "LearnPanel.tsx",
+      "filePath": "packages/dashboard/src/components/LearnPanel.tsx",
+      "summary": "Sidebar panel implementing the guided tour experience with three states (no tour, tour ready, tour active), step navigation with progress bar and dot indicators, ReactMarkdown rendering for step descriptions, language lesson callouts, and clickable referenced-component pills.",
+      "tags": [
+        "react",
+        "dashboard",
+        "tour",
+        "learn",
+        "markdown",
+        "ui"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Three explicit render states (no tour / not started / active) make the component's behaviour easy to reason about sequentially",
+        "ReactMarkdown with custom component renderers allows rich formatted content while staying within the design system"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/NodeInfo.tsx",
+      "type": "file",
+      "name": "NodeInfo.tsx",
+      "filePath": "packages/dashboard/src/components/NodeInfo.tsx",
+      "summary": "React sidebar component that displays detailed information about a selected graph node, including type/complexity badges, summary, file path, language notes, tags, and connected edges with arrow direction indicators.",
+      "tags": [
+        "react",
+        "component",
+        "sidebar",
+        "node-detail",
+        "dashboard"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows how to conditionally render sections based on node properties",
+        "Demonstrates badge color mapping using Record<string, string> lookup tables"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/PersonaSelector.tsx",
+      "type": "file",
+      "name": "PersonaSelector.tsx",
+      "filePath": "packages/dashboard/src/components/PersonaSelector.tsx",
+      "summary": "Compact toggle component that lets users switch between three viewing personas (Overview, Learn, Deep Dive) by reading and writing the persona state from the Zustand dashboard store.",
+      "tags": [
+        "react",
+        "component",
+        "persona",
+        "toggle",
+        "dashboard"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "Good example of a simple controlled component that reads/writes a single store value",
+        "Shows how persona drives conditional UI behavior across the dashboard"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/ProjectOverview.tsx",
+      "type": "file",
+      "name": "ProjectOverview.tsx",
+      "filePath": "packages/dashboard/src/components/ProjectOverview.tsx",
+      "summary": "Sidebar panel showing project-level stats (node/edge/layer/type counts), languages, frameworks, analysis timestamp, and a 'Start Guided Tour' button when tour steps are available.",
+      "tags": [
+        "react",
+        "component",
+        "sidebar",
+        "project-stats",
+        "tour",
+        "dashboard"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows how to derive computed stats (typeCounts) from graph data in the render phase",
+        "Demonstrates conditional rendering of the tour button based on graph.tour.length"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/components/SearchBar.tsx",
+      "type": "file",
+      "name": "SearchBar.tsx",
+      "filePath": "packages/dashboard/src/components/SearchBar.tsx",
+      "summary": "Search input component with fuzzy/semantic mode toggle, dropdown of top-5 results with relevance bars, keyboard (Escape) and outside-click dismissal, integrated with the Zustand store's SearchEngine.",
+      "tags": [
+        "react",
+        "component",
+        "search",
+        "fuzzy",
+        "semantic",
+        "dropdown",
+        "dashboard"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Demonstrates useCallback, useMemo, useRef, and multiple useEffect hooks working together",
+        "Shows pattern of building a nodeMap with useMemo to avoid repeated array scans in the render"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "packages/dashboard/src/main.tsx",
+      "summary": "React application entry point that mounts the root App component inside React StrictMode using createRoot.",
+      "tags": [
+        "react",
+        "entry-point",
+        "bootstrap",
+        "dashboard"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "Minimal bootstrapping file \u2014 a good starting point for understanding how the dashboard initializes"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/store.ts",
+      "type": "file",
+      "name": "store.ts",
+      "filePath": "packages/dashboard/src/store.ts",
+      "summary": "Central Zustand store for the dashboard that manages graph data, node selection, search (fuzzy/semantic), persona, code viewer, diff overlay, and guided tour state with all associated actions.",
+      "tags": [
+        "zustand",
+        "state-management",
+        "store",
+        "search",
+        "tour",
+        "diff",
+        "dashboard"
+      ],
+      "complexity": "complex",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "The single source of truth for all dashboard UI state \u2014 start here to understand data flow",
+        "Tour navigation (startTour, nextTourStep, prevTourStep) sorts steps by 'order' before use",
+        "SearchEngine is instantiated inside setGraph so it is always in sync with the loaded graph"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/src/utils/layout.ts",
+      "type": "file",
+      "name": "layout.ts",
+      "filePath": "packages/dashboard/src/utils/layout.ts",
+      "summary": "Utility that wraps the Dagre graph layout algorithm to automatically position React Flow nodes in a directed hierarchy (top-to-bottom or left-to-right), returning repositioned node arrays.",
+      "tags": [
+        "layout",
+        "dagre",
+        "react-flow",
+        "graph",
+        "utility",
+        "dashboard"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Shows how to bridge between Dagre's graph model and React Flow's node position format",
+        "NODE_WIDTH/NODE_HEIGHT constants control spacing \u2014 tweak these to change the visual density"
+      ]
+    },
+    {
+      "id": "file:packages/dashboard/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "packages/dashboard/vite.config.ts",
+      "summary": "Vite build configuration for the dashboard that sets up React and Tailwind plugins, resolves core package subpath aliases, and adds a dev-server middleware to serve knowledge-graph.json and diff-overlay.json from configurable GRAPH_DIR locations.",
+      "tags": [
+        "vite",
+        "build-config",
+        "dev-server",
+        "middleware",
+        "dashboard"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "The custom 'serve-knowledge-graph' plugin middleware is why the dashboard can load any project's graph during development",
+        "GRAPH_DIR environment variable is the key to pointing the dashboard at a specific analyzed project"
+      ]
+    },
+    {
+      "id": "file:src/__tests__/context-builder.test.ts",
+      "type": "file",
+      "name": "context-builder.test.ts",
+      "filePath": "src/__tests__/context-builder.test.ts",
+      "summary": "Vitest test suite verifying buildChatContext (query-based node search, 1-hop expansion, layer/edge collection, maxNodes limit, empty results) and formatContextForPrompt (markdown output structure, node/edge/layer content).",
+      "tags": [
+        "test",
+        "vitest",
+        "context-builder",
+        "chat",
+        "search"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Uses a shared sampleGraph fixture with realistic inter-layer edges to test graph traversal logic",
+        "formatContextForPrompt tests verify the human-readable markdown shape consumed by LLMs"
+      ]
+    },
+    {
+      "id": "file:src/__tests__/diff-analyzer.test.ts",
+      "type": "file",
+      "name": "diff-analyzer.test.ts",
+      "filePath": "src/__tests__/diff-analyzer.test.ts",
+      "summary": "Vitest test suite for buildDiffContext (changed node identification, child node inclusion via 'contains' edges, 1-hop affected nodes, unmapped files, deduplication) and formatDiffAnalysis (markdown sections including Risk Assessment).",
+      "tags": [
+        "test",
+        "vitest",
+        "diff-analyzer",
+        "impact-analysis"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Covers edge cases: files not in graph (unmapped), empty diff, and de-duplication of changed vs affected sets",
+        "Tests confirm that 'contains' children are automatically included as changed when their parent file changes"
+      ]
+    },
+    {
+      "id": "file:src/__tests__/explain-builder.test.ts",
+      "type": "file",
+      "name": "explain-builder.test.ts",
+      "filePath": "src/__tests__/explain-builder.test.ts",
+      "summary": "Vitest test suite verifying buildExplainContext (file path lookup, path:function syntax, child/connected node collection, layer resolution, unknown path handling) and formatExplainPrompt (structured markdown output).",
+      "tags": [
+        "test",
+        "vitest",
+        "explain-builder",
+        "code-explanation"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Tests the 'src/auth.ts:login' colon syntax for pinpointing a specific function within a file",
+        "Verifies graceful null handling when a path is not found in the graph"
+      ]
+    },
+    {
+      "id": "file:src/__tests__/onboard-builder.test.ts",
+      "type": "file",
+      "name": "onboard-builder.test.ts",
+      "filePath": "src/__tests__/onboard-builder.test.ts",
+      "summary": "Vitest test suite validating buildOnboardingGuide output sections (project overview, languages/frameworks, architecture layers, key concepts, guided tour, complexity hotspots, file map) and graceful handling of empty layers/tour.",
+      "tags": [
+        "test",
+        "vitest",
+        "onboard-builder",
+        "documentation"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "apply",
+      "teachingHints": [
+        "Each test targets a distinct markdown section, making it easy to see the expected output shape",
+        "Concept nodes (type='concept') get their own 'Key Concepts' section in the guide"
+      ]
+    },
+    {
+      "id": "file:src/context-builder.ts",
+      "type": "file",
+      "name": "context-builder.ts",
+      "filePath": "src/context-builder.ts",
+      "summary": "Builds a ChatContext from a knowledge graph and user query by using SearchEngine for fuzzy node matching, expanding results 1-hop via edges, collecting relevant layers, and formatting the result as markdown for LLM consumption.",
+      "tags": [
+        "chat",
+        "context",
+        "search",
+        "graph-traversal",
+        "llm-prompt",
+        "skill"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "The 1-hop expansion pattern (lines 41-48) is the key algorithmic step \u2014 direct matches pull in their neighbors",
+        "formatContextForPrompt produces the structured markdown injected into every chat prompt"
+      ]
+    },
+    {
+      "id": "file:src/diff-analyzer.ts",
+      "type": "file",
+      "name": "diff-analyzer.ts",
+      "filePath": "src/diff-analyzer.ts",
+      "summary": "Maps a list of changed file paths to knowledge graph nodes, automatically includes 'contains' children, finds 1-hop affected neighbors, and formats a structured markdown risk assessment for the /understand-diff skill.",
+      "tags": [
+        "diff",
+        "impact-analysis",
+        "graph-traversal",
+        "risk",
+        "llm-prompt",
+        "skill"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "The 'contains' edge auto-inclusion (lines 45-49) ensures that changing a file also marks its child functions/classes as changed",
+        "Risk Assessment section (formatDiffAnalysis) provides actionable signals: high complexity, cross-layer impact, wide blast radius"
+      ]
+    },
+    {
+      "id": "file:src/explain-builder.ts",
+      "type": "file",
+      "name": "explain-builder.ts",
+      "filePath": "src/explain-builder.ts",
+      "summary": "Resolves a file path or path:function reference to a graph node, collects its child nodes ('contains' edges), connected neighbors, and layer membership, then formats a structured deep-dive prompt for LLM explanation.",
+      "tags": [
+        "explain",
+        "graph-traversal",
+        "llm-prompt",
+        "code-explanation",
+        "skill"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "analyze",
+      "teachingHints": [
+        "Supports two path formats: 'src/auth.ts' (file) and 'src/auth.ts:login' (specific function)",
+        "The formatExplainPrompt includes explicit LLM instructions at the end guiding the explanation structure"
+      ]
+    },
+    {
+      "id": "file:src/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/index.ts",
+      "summary": "Public barrel export file for the skill package, re-exporting all functions and types from context-builder, understand-chat, diff-analyzer, explain-builder, and onboard-builder modules.",
+      "tags": [
+        "barrel",
+        "exports",
+        "entry-point",
+        "skill"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "remember",
+      "teachingHints": [
+        "Single entry point for all skill utilities \u2014 import from here rather than individual modules",
+        "Lists all available capabilities at a glance: chat, diff, explain, onboard"
+      ]
+    },
+    {
+      "id": "file:src/onboard-builder.ts",
+      "type": "file",
+      "name": "onboard-builder.ts",
+      "filePath": "src/onboard-builder.ts",
+      "summary": "Generates a standalone markdown onboarding guide from the knowledge graph covering project overview, architecture layers, key concepts (concept nodes), guided tour steps, file map table, and complexity hotspots.",
+      "tags": [
+        "onboarding",
+        "documentation",
+        "markdown",
+        "llm-prompt",
+        "skill"
+      ],
+      "complexity": "moderate",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Output is designed to be usable as a README, wiki page, or docs artifact \u2014 not just an LLM prompt",
+        "Complexity hotspots section helps new contributors know where to focus their reading"
+      ]
+    },
+    {
+      "id": "file:src/understand-chat.ts",
+      "type": "file",
+      "name": "understand-chat.ts",
+      "filePath": "src/understand-chat.ts",
+      "summary": "Assembles the final LLM chat prompt by combining a system instruction header with knowledge graph context (via context-builder) and the user's query, producing a complete ready-to-send prompt string.",
+      "tags": [
+        "chat",
+        "llm-prompt",
+        "skill",
+        "prompt-assembly"
+      ],
+      "complexity": "simple",
+      "cognitiveLevel": "understand",
+      "teachingHints": [
+        "Thin orchestration layer \u2014 the real logic lives in context-builder.ts",
+        "The system instruction lines (17-21) define the assistant persona for codebase Q&A"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:packages/core/src/embedding-search.ts",
+      "target": "file:packages/core/src/__tests__/embedding-search.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/analyzer/language-lesson.ts",
+      "target": "file:packages/core/src/__tests__/language-lesson.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/analyzer/layer-detector.ts",
+      "target": "file:packages/core/src/__tests__/layer-detector.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/analyzer/graph-builder.ts",
+      "target": "file:packages/core/src/analyzer/graph-builder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/analyzer/llm-analyzer.ts",
+      "target": "file:packages/core/src/analyzer/llm-analyzer.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/analyzer/tour-generator.ts",
+      "target": "file:packages/core/src/__tests__/tour-generator.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/__tests__/embedding-search.test.ts",
+      "target": "file:packages/core/src/embedding-search.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/__tests__/language-lesson.test.ts",
+      "target": "file:packages/core/src/analyzer/language-lesson.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/__tests__/layer-detector.test.ts",
+      "target": "file:packages/core/src/analyzer/layer-detector.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/__tests__/tour-generator.test.ts",
+      "target": "file:packages/core/src/analyzer/tour-generator.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/graph-builder.test.ts",
+      "target": "file:packages/core/src/analyzer/graph-builder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/llm-analyzer.test.ts",
+      "target": "file:packages/core/src/analyzer/llm-analyzer.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/embedding-search.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/graph-builder.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/llm-analyzer.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/layer-detector.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/tour-generator.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/analyzer/language-lesson.ts",
+      "target": "file:packages/core/src/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/persistence/index.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/persistence/index.ts",
+      "target": "file:packages/core/src/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/persistence/persistence.test.ts",
+      "target": "file:packages/core/src/persistence/index.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/persistence/persistence.test.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/plugins/registry.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/plugins/tree-sitter-plugin.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/plugins/tree-sitter-plugin.test.ts",
+      "target": "file:packages/core/src/plugins/tree-sitter-plugin.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/core/src/search.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/staleness.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/core/src/types.test.ts",
+      "target": "file:packages/core/src/types.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:packages/dashboard/src/App.tsx",
+      "target": "file:packages/dashboard/src/components/CodeViewer.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/App.tsx",
+      "target": "file:packages/dashboard/src/components/GraphView.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/App.tsx",
+      "target": "file:packages/dashboard/src/components/LayerLegend.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/App.tsx",
+      "target": "file:packages/dashboard/src/components/DiffToggle.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/App.tsx",
+      "target": "file:packages/dashboard/src/components/LearnPanel.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/components/GraphView.tsx",
+      "target": "file:packages/dashboard/src/components/CustomNode.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/components/NodeInfo.tsx",
+      "target": "file:packages/dashboard/src/store.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/components/PersonaSelector.tsx",
+      "target": "file:packages/dashboard/src/store.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/components/ProjectOverview.tsx",
+      "target": "file:packages/dashboard/src/store.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:packages/dashboard/src/components/SearchBar.tsx",
+      "target": "file:packages/dashboard/src/store.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/understand-chat.ts",
+      "target": "file:src/context-builder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/context-builder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/understand-chat.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/diff-analyzer.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/explain-builder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/index.ts",
+      "target": "file:src/onboard-builder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/context-builder.ts",
+      "target": "file:src/__tests__/context-builder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/diff-analyzer.ts",
+      "target": "file:src/__tests__/diff-analyzer.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/explain-builder.ts",
+      "target": "file:src/__tests__/explain-builder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/onboard-builder.ts",
+      "target": "file:src/__tests__/onboard-builder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:core-types",
+      "name": "Core Types & Schema",
+      "description": "Shared TypeScript type definitions and Zod validation schemas that form the vocabulary used throughout the codebase.",
+      "nodeIds": [
+        "file:packages/core/src/types.ts",
+        "file:packages/core/src/schema.ts",
+        "file:packages/core/src/index.ts"
+      ]
+    },
+    {
+      "id": "layer:core-analysis",
+      "name": "Core Analysis Engine",
+      "description": "Analysis logic including graph building, LLM-based analysis, layer detection, language lessons, tour generation, embedding search, text search, and staleness tracking.",
+      "nodeIds": [
+        "file:packages/core/src/analyzer/graph-builder.ts",
+        "file:packages/core/src/analyzer/language-lesson.ts",
+        "file:packages/core/src/analyzer/layer-detector.ts",
+        "file:packages/core/src/analyzer/llm-analyzer.ts",
+        "file:packages/core/src/analyzer/tour-generator.ts",
+        "file:packages/core/src/embedding-search.ts",
+        "file:packages/core/src/search.ts",
+        "file:packages/core/src/staleness.ts"
+      ]
+    },
+    {
+      "id": "layer:core-infrastructure",
+      "name": "Core Infrastructure",
+      "description": "Persistence layer and plugin infrastructure including tree-sitter parsing, plugin discovery, and registry management.",
+      "nodeIds": [
+        "file:packages/core/src/persistence/index.ts",
+        "file:packages/core/src/plugins/discovery.ts",
+        "file:packages/core/src/plugins/registry.ts",
+        "file:packages/core/src/plugins/tree-sitter-plugin.ts"
+      ]
+    },
+    {
+      "id": "layer:dashboard-ui",
+      "name": "Dashboard UI",
+      "description": "React-based interactive dashboard with graph visualization, node inspection, search, persona selection, and code viewing components.",
+      "nodeIds": [
+        "file:packages/dashboard/src/App.tsx",
+        "file:packages/dashboard/src/components/CodeViewer.tsx",
+        "file:packages/dashboard/src/components/CustomNode.tsx",
+        "file:packages/dashboard/src/components/DiffToggle.tsx",
+        "file:packages/dashboard/src/components/GraphView.tsx",
+        "file:packages/dashboard/src/components/LayerLegend.tsx",
+        "file:packages/dashboard/src/components/LearnPanel.tsx",
+        "file:packages/dashboard/src/components/NodeInfo.tsx",
+        "file:packages/dashboard/src/components/PersonaSelector.tsx",
+        "file:packages/dashboard/src/components/ProjectOverview.tsx",
+        "file:packages/dashboard/src/components/SearchBar.tsx",
+        "file:packages/dashboard/src/main.tsx",
+        "file:packages/dashboard/src/store.ts",
+        "file:packages/dashboard/src/utils/layout.ts",
+        "file:packages/dashboard/vite.config.ts"
+      ]
+    },
+    {
+      "id": "layer:skill",
+      "name": "Skill Layer",
+      "description": "Claude Code skill implementations for chat, diff analysis, explanation, and onboarding workflows that orchestrate the core engine.",
+      "nodeIds": [
+        "file:src/context-builder.ts",
+        "file:src/diff-analyzer.ts",
+        "file:src/explain-builder.ts",
+        "file:src/index.ts",
+        "file:src/onboard-builder.ts",
+        "file:src/understand-chat.ts"
+      ]
+    },
+    {
+      "id": "layer:tests",
+      "name": "Tests",
+      "description": "All test files across the monorepo covering core analysis, infrastructure, schema validation, and skill layer logic.",
+      "nodeIds": [
+        "file:packages/core/src/__tests__/embedding-search.test.ts",
+        "file:packages/core/src/__tests__/language-lesson.test.ts",
+        "file:packages/core/src/__tests__/layer-detector.test.ts",
+        "file:packages/core/src/__tests__/plugin-discovery.test.ts",
+        "file:packages/core/src/__tests__/plugin-registry.test.ts",
+        "file:packages/core/src/__tests__/schema.test.ts",
+        "file:packages/core/src/__tests__/search.test.ts",
+        "file:packages/core/src/__tests__/staleness.test.ts",
+        "file:packages/core/src/__tests__/tour-generator.test.ts",
+        "file:packages/core/src/analyzer/graph-builder.test.ts",
+        "file:packages/core/src/analyzer/llm-analyzer.test.ts",
+        "file:packages/core/src/persistence/persistence.test.ts",
+        "file:packages/core/src/plugins/tree-sitter-plugin.test.ts",
+        "file:packages/core/src/types.test.ts",
+        "file:src/__tests__/context-builder.test.ts",
+        "file:src/__tests__/diff-analyzer.test.ts",
+        "file:src/__tests__/explain-builder.test.ts",
+        "file:src/__tests__/onboard-builder.test.ts"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "The Knowledge Graph Contract",
+      "description": "Every piece of data flowing through understand-anything is shaped by the types defined here. GraphNode, GraphEdge, KnowledgeGraph, CognitiveLevel, and EdgeType form the shared vocabulary between the analysis engine, the dashboard, and the skill layer. Understanding these types is the prerequisite for everything else in the codebase.",
+      "nodeIds": [
+        "file:packages/core/src/types.ts"
+      ],
+      "cognitiveLevel": "remember",
+      "teachingPatterns": [
+        "Concept Map",
+        "Progress Node Map"
+      ],
+      "languageLesson": "TypeScript discriminated unions and string literal types (e.g., CognitiveLevel = 'remember' | 'understand' | ...) create a closed set of valid values enforced at compile time."
+    },
+    {
+      "order": 2,
+      "title": "Runtime Validation with Zod",
+      "description": "Type definitions describe the shape of data at compile time, but schema.ts enforces those shapes at runtime using Zod. When a knowledge-graph.json file is loaded from disk, it passes through these schemas so any malformed data is caught with a clear error rather than a silent crash. This is the boundary between trusted and untrusted data.",
+      "nodeIds": [
+        "file:packages/core/src/schema.ts",
+        "file:packages/core/src/types.ts"
+      ],
+      "cognitiveLevel": "understand",
+      "teachingPatterns": [
+        "Concept Map",
+        "Annotated Image"
+      ],
+      "languageLesson": "Zod's z.infer<typeof Schema> pattern derives a TypeScript type from a Zod schema, keeping the runtime validator and the static type in perfect sync with a single source of truth."
+    },
+    {
+      "order": 3,
+      "title": "Public API Surface",
+      "description": "index.ts is the single gate through which external packages import from @understand-anything/core. Barrel exports control what is visible to consumers versus what is internal implementation detail. Tracing what is and isn't re-exported here reveals the intentional public API of the core package.",
+      "nodeIds": [
+        "file:packages/core/src/index.ts"
+      ],
+      "cognitiveLevel": "understand",
+      "teachingPatterns": [
+        "Step-by-Step Reveal",
+        "Progress Node Map"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "LLM Analysis Engine",
+      "description": "llm-analyzer.ts is where static file content becomes structured knowledge. It sends file text to the Claude API and receives back GraphNode and GraphEdge objects that capture what the file does, how complex it is, and how it relates to other files. The prompt engineering inside this file directly shapes the quality of every graph the tool produces.",
+      "nodeIds": [
+        "file:packages/core/src/analyzer/llm-analyzer.ts"
+      ],
+      "cognitiveLevel": "apply",
+      "teachingPatterns": [
+        "Code Completion",
+        "Parameter Sandbox"
+      ],
+      "languageLesson": "The analyzer uses structured output (JSON mode) to coerce Claude's response into a typed shape, then validates it against a Zod schema \u2014 combining LLM flexibility with strict type safety."
+    },
+    {
+      "order": 5,
+      "title": "Static AST Analysis Plugin",
+      "description": "Before the LLM sees a file, tree-sitter-plugin.ts runs a WASM-compiled parser over it to extract concrete facts: exported symbols, imports, function signatures. This static layer is fast and deterministic, providing a factual scaffold that the LLM analysis layer enriches with semantic understanding. The two layers are complementary, not redundant.",
+      "nodeIds": [
+        "file:packages/core/src/plugins/tree-sitter-plugin.ts",
+        "file:packages/core/src/plugins/registry.ts"
+      ],
+      "cognitiveLevel": "apply",
+      "teachingPatterns": [
+        "Code Execution Sandbox",
+        "Cause-Effect Chain"
+      ],
+      "languageLesson": "WASM modules are loaded once and reused across files. The plugin registry maps file extensions to analyzer plugins, enabling the system to support new languages by adding a plugin without changing the core pipeline."
+    },
+    {
+      "order": 6,
+      "title": "Orchestrating the Full Pipeline",
+      "description": "graph-builder.ts is the conductor: it sequences scanning, LLM analysis, graph assembly, layer detection, and tour generation into one coherent pipeline. Each stage writes intermediate results to disk so the pipeline can be resumed or debugged without re-running expensive steps. Studying this file reveals the overall architecture as a series of composable, independently testable transforms.",
+      "nodeIds": [
+        "file:packages/core/src/analyzer/graph-builder.ts",
+        "file:packages/core/src/analyzer/layer-detector.ts"
+      ],
+      "cognitiveLevel": "analyze",
+      "teachingPatterns": [
+        "Cause-Effect Chain",
+        "Socratic Dialogue"
+      ],
+      "languageLesson": "Writing intermediate results to disk (rather than passing large objects in memory) decouples pipeline stages, enabling partial reruns and making the system observable via the filesystem."
+    },
+    {
+      "order": 7,
+      "title": "Incremental Updates via Staleness",
+      "description": "Running a full LLM analysis on every file on every invocation would be prohibitively expensive. staleness.ts uses git history to identify which files have changed since the last analysis and marks only those nodes as needing reanalysis. This is a critical optimization that makes the tool practical on large codebases.",
+      "nodeIds": [
+        "file:packages/core/src/staleness.ts",
+        "file:packages/core/src/persistence/index.ts"
+      ],
+      "cognitiveLevel": "understand",
+      "teachingPatterns": [
+        "Step-by-Step Reveal",
+        "Annotated Image"
+      ],
+      "languageLesson": "Git's object model (commit hashes, file trees) provides a free change-detection mechanism. Comparing the stored graph's commit hash against HEAD pinpoints exactly which files need re-analysis."
+    },
+    {
+      "order": 8,
+      "title": "Learning Tour Generation",
+      "description": "tour-generator.ts applies Bloom's Taxonomy to automatically sequence a pedagogically sound learning path through the codebase. It uses topological sort on the dependency graph to ensure foundational files appear before files that depend on them, then assigns cognitive levels to produce a gradual complexity ramp. The result is the same tour structure you are following right now.",
+      "nodeIds": [
+        "file:packages/core/src/analyzer/tour-generator.ts",
+        "file:packages/core/src/analyzer/language-lesson.ts"
+      ],
+      "cognitiveLevel": "analyze",
+      "teachingPatterns": [
+        "Socratic Dialogue",
+        "Venn Diagram Drag"
+      ],
+      "languageLesson": "Topological sort on a directed acyclic graph guarantees that every dependency of a node appears before the node itself \u2014 a natural ordering for learning progressions."
+    },
+    {
+      "order": 9,
+      "title": "Zustand Store as Single Source of Truth",
+      "description": "store.ts is the dashboard's central nervous system. It holds graph data, the active node selection, search state, tour progress, diff overlays, and persona mode in one Zustand store. Every UI component reads from and writes to this store, making data flow predictable and debuggable without prop drilling.",
+      "nodeIds": [
+        "file:packages/dashboard/src/store.ts"
+      ],
+      "cognitiveLevel": "apply",
+      "teachingPatterns": [
+        "Code Completion",
+        "Parameter Sandbox"
+      ],
+      "languageLesson": "Zustand's create() with immer middleware lets you write mutating-style updates (state.selectedNode = id) that are safely applied as immutable state transitions under the hood."
+    },
+    {
+      "order": 10,
+      "title": "Rendering the Knowledge Graph",
+      "description": "GraphView.tsx renders the knowledge graph as an interactive node-link diagram using React Flow with a Dagre layout engine. Nodes are grouped by architectural layer, and edge styles encode edge types. The visual design choices here \u2014 color, spacing, clustering \u2014 directly impact how quickly a user can build a mental model of the codebase.",
+      "nodeIds": [
+        "file:packages/dashboard/src/components/GraphView.tsx",
+        "file:packages/dashboard/src/App.tsx"
+      ],
+      "cognitiveLevel": "analyze",
+      "teachingPatterns": [
+        "Cause-Effect Chain",
+        "Venn Diagram Drag"
+      ],
+      "languageLesson": "React Flow separates graph data (nodes/edges arrays) from layout (positions computed by Dagre). Keeping these concerns separate means you can swap layout algorithms without touching the rendering logic."
+    },
+    {
+      "order": 11,
+      "title": "Search: Fuzzy vs Semantic",
+      "description": "The codebase provides two complementary search strategies. search.ts uses Fuse.js for fast fuzzy text matching on node names and descriptions, while embedding-search.ts performs semantic vector search to find conceptually related nodes even when the keywords don't match. Together they cover both navigational and exploratory search intents.",
+      "nodeIds": [
+        "file:packages/core/src/search.ts",
+        "file:packages/core/src/embedding-search.ts",
+        "file:packages/dashboard/src/components/SearchBar.tsx"
+      ],
+      "cognitiveLevel": "evaluate",
+      "teachingPatterns": [
+        "Design Challenge",
+        "Analogy Generation"
+      ],
+      "languageLesson": "Fuzzy search is O(n) but keyword-dependent; semantic search is slower but intent-aware. Offering both and letting the UI blend results is a classic precision-recall tradeoff in information retrieval."
+    },
+    {
+      "order": 12,
+      "title": "Designing Your Own Skill",
+      "description": "The skill layer (src/index.ts, src/context-builder.ts, src/understand-chat.ts) shows how the analysis engine powers interactive AI features. context-builder.ts assembles a rich, graph-aware prompt context so that /understand-chat can answer questions grounded in real codebase structure rather than hallucinated assumptions. Now that you understand every layer, consider: what new skill or plugin would make this tool more useful for your own codebase?",
+      "nodeIds": [
+        "file:src/index.ts",
+        "file:src/context-builder.ts",
+        "file:src/understand-chat.ts"
+      ],
+      "cognitiveLevel": "create",
+      "teachingPatterns": [
+        "Design Challenge",
+        "Essay Question"
+      ],
+      "languageLesson": "The skill plugin pattern (export default handler satisfying a typed interface) lets new capabilities be added without modifying the core \u2014 the Open/Closed Principle applied at the plugin boundary."
+    }
+  ]
+}
